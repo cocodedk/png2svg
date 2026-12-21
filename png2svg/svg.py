@@ -5,6 +5,7 @@ from __future__ import annotations
 import math
 from collections.abc import Iterable
 
+from png2svg.constants import OPAQUE
 from png2svg.model import RGBA, Layer, Run
 
 DEFAULT_MAX_RUNS_PER_PATH = 2_048
@@ -20,7 +21,7 @@ def _fill(color: RGBA) -> str:
 
 
 def _opacity(alpha: int) -> str:
-    return f"{alpha / 255:.3f}".rstrip("0").rstrip(".")
+    return f"{alpha / OPAQUE:.3f}".rstrip("0").rstrip(".")
 
 
 def _path(run: Run) -> str:
@@ -49,6 +50,38 @@ def _output_size(
     return output_width, output_height
 
 
+def _open_tag(  # noqa: PLR0913, PLR0917
+    width: int,
+    height: int,
+    scale: float,
+    output_width: float | None,
+    output_height: float | None,
+    extra: str = "",
+) -> str:
+    if not math.isfinite(scale) or scale <= 0:
+        msg = "scale must be positive"
+        raise ValueError(msg)
+    rendered_width, rendered_height = _output_size(
+        width,
+        height,
+        scale,
+        output_width,
+        output_height,
+    )
+    return (
+        '<svg xmlns="http://www.w3.org/2000/svg" '
+        f'width="{_number(rendered_width)}" height="{_number(rendered_height)}" '
+        f'viewBox="0 0 {width} {height}"{extra}>'
+    )
+
+
+def _paint(color: RGBA) -> str:
+    attributes = f'fill="{_fill(color)}"'
+    if color[3] < OPAQUE:
+        attributes += f' fill-opacity="{_opacity(color[3])}"'
+    return attributes
+
+
 def render_svg(  # noqa: PLR0913, PLR0917
     width: int,
     height: int,
@@ -59,31 +92,14 @@ def render_svg(  # noqa: PLR0913, PLR0917
     max_runs_per_path: int = DEFAULT_MAX_RUNS_PER_PATH,
 ) -> str:
     """Render layers using compact, vector-only path elements."""
-    if not math.isfinite(scale) or scale <= 0:
-        msg = "scale must be positive"
-        raise ValueError(msg)
     if max_runs_per_path <= 0:
         msg = "max runs per path must be positive"
         raise ValueError(msg)
 
-    rendered_width, rendered_height = _output_size(
-        width,
-        height,
-        scale,
-        output_width,
-        output_height,
-    )
-    width_attribute = _number(rendered_width)
-    height_attribute = _number(rendered_height)
-    lines = [
-        '<svg xmlns="http://www.w3.org/2000/svg" '
-        f'width="{width_attribute}" height="{height_attribute}" '
-        f'viewBox="0 0 {width} {height}" shape-rendering="crispEdges">'
-    ]
+    crisp = ' shape-rendering="crispEdges"'
+    lines = [_open_tag(width, height, scale, output_width, output_height, crisp)]
     for layer in layers:
-        attributes = f'fill="{_fill(layer.color)}"'
-        if layer.color[3] < 255:
-            attributes += f' fill-opacity="{_opacity(layer.color[3])}"'
+        attributes = _paint(layer.color)
         for start in range(0, len(layer.runs), max_runs_per_path):
             chunk = layer.runs[start : start + max_runs_per_path]
             path_data = "".join(_path(run) for run in chunk)
