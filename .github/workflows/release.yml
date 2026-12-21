@@ -127,7 +127,8 @@ jobs:
           python -m pip install --force-reinstall --no-deps "dist/$WHEEL"
           python -c "from importlib.metadata import version; assert version('png2svg-cli') == '$VERSION'"
           (cd dist && python -m zipfile -c png2svg-cli-dist.zip "$WHEEL" "$SDIST")
-          (cd dist && sha256sum "$WHEEL" "$SDIST" png2svg-cli-dist.zip > SHA256SUMS)
+          cp "dist/$SDIST" dist/png2svg-cli.tar.gz
+          (cd dist && sha256sum "$WHEEL" "$SDIST" png2svg-cli-dist.zip png2svg-cli.tar.gz > SHA256SUMS)
           (cd dist && sha256sum png2svg-cli-dist.zip > png2svg-cli-dist.zip.sha256)
           (cd dist && sha256sum -c SHA256SUMS && sha256sum -c png2svg-cli-dist.zip.sha256)
 
@@ -177,7 +178,7 @@ jobs:
         run: |
           ASSETS="$(gh release view "$TAG" --json assets --jq '.assets[].name')"
           for NAME in "png2svg_cli-$VERSION-py3-none-any.whl" \
-            "png2svg_cli-$VERSION.tar.gz" png2svg-cli-dist.zip \
+            "png2svg_cli-$VERSION.tar.gz" png2svg-cli-dist.zip png2svg-cli.tar.gz \
             png2svg-cli-dist.zip.sha256 SHA256SUMS; do
             grep -Fx "$NAME" <<<"$ASSETS"
           done
