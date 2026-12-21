@@ -97,6 +97,7 @@ class ReleaseWorkflowTests(unittest.TestCase):
         stable_artifacts = [
             "png2svg-cli-dist.zip",
             "png2svg-cli-dist.zip.sha256",
+            "png2svg-cli.tar.gz",
             "SHA256SUMS",
         ]
         self.assertTrue(all(name in workflow for name in stable_artifacts))

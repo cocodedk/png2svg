@@ -20,11 +20,14 @@ into smooth curves.
 
 ## Install
 
-Python 3.10 or newer is required.
+Python 3.10 or newer is required. Install the latest release:
 
 ```console
-python -m pip install .
+python -m pip install https://github.com/cocodedk/png2svg/releases/latest/download/png2svg-cli.tar.gz
 ```
+
+From a clone of this repository, `python -m pip install .` installs the
+development source, which reports version 0.1.0 whatever the latest release is.
 
 For an isolated development environment:
 
