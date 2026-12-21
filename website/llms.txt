@@ -18,7 +18,7 @@ Limits:
 - Outlines trace a colour only when it fills an area, or when it is a mix of two such colours. A colour that appears only in lines one or two pixels wide is left out. Photos and gradients are not suited to outlines.
 - `--outline` cannot be combined with `--web`, and `--outline json` takes no `--scale`, `--width` or `--height`.
 
-Install with `python -m pip install git+https://github.com/cocodedk/png2svg.git`.
+Install with `python -m pip install https://github.com/cocodedk/png2svg/releases/latest/download/png2svg-cli.tar.gz`.
 
 The pages of this site are static and declare no WebMCP tools.
 

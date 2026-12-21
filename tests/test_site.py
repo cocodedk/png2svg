@@ -10,6 +10,10 @@ from png2svg.converter import convert_png
 
 ROOT = Path(__file__).parents[1]
 WEBSITE = ROOT / "website"
+RELEASE_INSTALL = (
+    "python -m pip install "
+    "https://github.com/cocodedk/png2svg/releases/latest/download/png2svg-cli.tar.gz"
+)
 
 
 class PublicSiteTests(unittest.TestCase):
@@ -107,6 +111,11 @@ class PublicSiteTests(unittest.TestCase):
         self.assertNotIn("Download v0.1.0", self.english)
         self.assertIn("Download latest", self.english)
         self.assertIn("دریافت آخرین نسخه", self.persian)
+        llms = (WEBSITE / "llms.txt").read_text(encoding="utf-8")
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        for document in (self.english, self.persian, llms, readme):
+            self.assertIn(RELEASE_INSTALL, document)
+            self.assertNotIn("git+https", document)
 
     def test_cocodedk_identity_is_exact_and_bilingual(self) -> None:
         frame = '<cocode-foot repo="cocodedk/png2svg">'

@@ -125,3 +125,4 @@ footer p { margin-bottom: 0; }
   .proof-strip span { display: grid; }
   .feature-grid article { min-height: 0; }
 }
+#install pre { white-space: pre-wrap; overflow-wrap: anywhere; }
