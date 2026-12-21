@@ -8,6 +8,8 @@ WHITE = (255, 255, 255, 255)
 # A colour further than this (in 0-255 levels) from every blend of two flat
 # colours belongs to none of them and is left out.
 BLEND_SLACK = 32.0
+# Two blends whose misses agree to this many decimals fit equally well.
+MISS_DECIMALS = 6
 # Coverage at which a pixel counts as inside an outline.
 ISO_LEVEL = 0.5
 # Largest distance, in source pixels, between a fitted outline and the traced edge.

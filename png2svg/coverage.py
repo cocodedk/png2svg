@@ -6,7 +6,7 @@ from collections import Counter
 from collections.abc import Iterable
 from itertools import combinations
 
-from png2svg.constants import BLEND_SLACK, OPAQUE, WHITE
+from png2svg.constants import BLEND_SLACK, MISS_DECIMALS, OPAQUE, WHITE
 from png2svg.model import RGBA
 
 Vector = tuple[float, float, float, float]
@@ -44,17 +44,19 @@ def _inks(values: tuple[RGBA, ...], width: int, grounds: list[Vector]) -> list[R
 def _mix(vector: Vector, palette: list[Vector]) -> tuple[tuple[int, float], ...]:
     """Return the two palette entries the colour lies between, with their shares.
 
-    A colour that is no blend of two entries gets no share of any.
+    A colour that is no blend of two entries gets no share of any. Of pairs
+    that fit equally well, the two that lie closest together win.
     """
-    best = (float("inf"), 0, 0, 0.0)
+    best = (float("inf"), 0.0, 0, 0, 0.0)
     for (first, start), (second, end) in combinations(enumerate(palette), 2):
         span = [b - a for a, b in zip(start, end, strict=True)]
         offset = [v - a for a, v in zip(start, vector, strict=True)]
         share = sum(o * s for o, s in zip(offset, span, strict=True))
-        share = min(1.0, max(0.0, share / sum(s * s for s in span)))
+        length = sum(s * s for s in span)
+        share = min(1.0, max(0.0, share / length))
         miss = sum((o - share * s) ** 2 for o, s in zip(offset, span, strict=True))
-        best = min(best, (miss, first, second, share))
-    miss, first, second, share = best
+        best = min(best, (round(miss, MISS_DECIMALS), length, first, second, share))
+    miss, _, first, second, share = best
     if miss > BLEND_SLACK**2:
         return ()
     return ((first, 1.0 - share), (second, share))

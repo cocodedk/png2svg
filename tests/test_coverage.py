@@ -39,6 +39,17 @@ class InkCoverageTests(unittest.TestCase):
         self.assertAlmostEqual(inks[red][1][3], 0.8)
         self.assertAlmostEqual(inks[WHITE][1][3], 0.2)
 
+    def test_one_colour_at_two_alpha_levels_stays_two_colours(self) -> None:
+        solid, faint = (10, 20, 30, 255), (10, 20, 30, 128)
+        row = [CLEAR, *[solid] * 3, CLEAR, *[faint] * 3, CLEAR]
+        pixels = [*[CLEAR] * 9, *row * 3, *[CLEAR] * 9]
+
+        inks = dict(ink_coverage(pixels, 9, 5))
+
+        self.assertEqual(list(inks), [solid, faint])
+        self.assertEqual(inks[solid][2], [0, 1, 1, 1, 0, 0, 0, 0, 0])
+        self.assertEqual(inks[faint][2], [0, 0, 0, 0, 0, 1, 1, 1, 0])
+
     def test_a_colour_that_fills_no_area_and_is_no_blend_is_left_out(self) -> None:
         ((color, grid),) = ink_coverage(block_pixels(5, BLACK, WHITE), 5, 5)
 
