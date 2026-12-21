@@ -115,6 +115,17 @@ def _retime(curve: Cubic, point: complex, time: float) -> float:
     return min(1.0, max(0.0, time - _dot(miss, speed) / slope))
 
 
+def _miss(
+    curve: Cubic, run: Sequence[complex], times: Sequence[float], index: int
+) -> float:
+    """Return how far the curve is from the run at a point and halfway before it."""
+    halfway = _point(curve, (times[index - 1] + times[index]) / 2)
+    return max(
+        abs(_point(curve, times[index]) - run[index]),
+        _distance(halfway, run[index - 1], run[index]),
+    )
+
+
 def _fit(
     run: Sequence[complex], leave: complex, arrive: complex, tolerance: float
 ) -> list[Segment]:
@@ -126,16 +137,16 @@ def _fit(
     for before, after in pairwise(run):
         lengths.append(lengths[-1] + abs(after - before))
     times = [length / lengths[-1] for length in lengths]
-    inner = range(1, len(run) - 1)
+    later = range(1, len(run))
     for _ in range(REPARAM_ROUNDS + 1):
         curve = _cubic(run, times, leave, arrive)
-        misses = [abs(_point(curve, times[index]) - run[index]) for index in inner]
+        misses = [_miss(curve, run, times, index) for index in later]
         if max(misses) <= tolerance:
             return [curve[1:]]
         if max(misses) > tolerance * REPARAM_LIMIT:
             break
         times = [_retime(curve, p, t) for p, t in zip(run, times, strict=True)]
-    split = 1 + misses.index(max(misses))
+    split = min(1 + misses.index(max(misses)), len(run) - 2)
     through = _unit(run[split - 1] - run[split + 1])
     return _fit(run[: split + 1], leave, through, tolerance) + _fit(
         run[split:], -through, arrive, tolerance

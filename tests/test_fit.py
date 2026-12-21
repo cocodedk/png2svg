@@ -4,7 +4,7 @@ import cmath
 import math
 import unittest
 
-from png2svg.fit import _retime, fit_loop, simplify
+from png2svg.fit import _fit, _retime, fit_loop, simplify
 from tests.helpers import sample
 
 TOLERANCE = 0.05
@@ -43,6 +43,15 @@ class FitLoopTests(unittest.TestCase):
         circle = [cmath.rect(20, math.tau * step / 200) for step in range(200)]
 
         self.assertLess(len(simplify(circle, 0.5)), len(simplify(circle, 0.05)))
+
+    def test_three_nearly_straight_points_get_no_curve_that_bulges(self) -> None:
+        run = [70.5 + 40.733j, 70.796 + 41.5j, 71.123 + 42.5j]
+
+        segments = _fit(run, 0.308 + 0.951j, -0.307 - 0.952j, 0.02)
+
+        reach = abs(run[-1] - run[0])
+        for point in sample(run[0], segments):
+            self.assertLessEqual(abs(point - run[0]), reach)
 
     def test_a_curve_shrunk_to_a_point_leaves_the_timing_alone(self) -> None:
         self.assertEqual(_retime((0j, 0j, 0j, 0j), 1 + 1j, 0.3), 0.3)
