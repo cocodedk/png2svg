@@ -1,0 +1,37 @@
+# png2svg
+
+> png2svg is a command-line tool that turns a PNG image into an SVG file made only of vector paths, with no embedded image. It runs on your own machine with Python 3.10 or newer; no image is uploaded.
+
+What it can do:
+
+- **Exact pixels (the default)**: `png2svg icon.png` writes `icon.svg`. Every visible pixel becomes path geometry with its exact colour and transparency. Suited to icons, sprites and pixel art.
+- **Rendered size**: `--scale 4`, `--width 800` or `--height 600` set how large the SVG displays. Width or height alone keeps the proportions; both together set an exact size.
+- **Compact web file**: `--web` traces at no more than 128 pixels on the longest side, with 16 colours and four levels of transparency. The file is smaller and no longer exact.
+- **Smooth outlines**: `--outline svg` traces each flat colour as closed shapes made of straight lines and Bézier curves, for logos, wordmarks and icons. Soft (anti-aliased) edges are followed more finely than one pixel, and letters such as "o" keep their holes.
+- **Outlines as data**: `--outline json` writes the same shapes as lists of `[x, y]` points: `width`, `height` and `layers`, each layer with `color`, `opacity` and `shapes`, each shape with one `outer` list and its `holes`. Points are in pixels of the PNG with `y` pointing down. Made for building shapes in code, for example in three.js.
+- **Outline settings**: `--white-ground` leaves white empty, the same as transparency. `--tolerance` (default `0.1`) sets how far, in pixels of the PNG, an outline may move from the traced edge; the default keeps it within half a pixel of the edge in the image, and a larger value gives a smaller file.
+- **Output**: `--output PATH` chooses the file and `--output -` writes to standard output. Without it, the file takes the input's name with `.svg` or `.json`. An existing file is kept unless you pass `--force`, and the input PNG is never overwritten.
+
+Limits:
+
+- The default mode keeps hard pixel edges; it does not smooth them.
+- Outlines trace a colour only when it fills an area, or when it is a mix of two such colours. A colour that appears only in lines one or two pixels wide is left out. Photos and gradients are not suited to outlines.
+- `--outline` cannot be combined with `--web`, and `--outline json` takes no `--scale`, `--width` or `--height`.
+
+Install with `python -m pip install git+https://github.com/cocodedk/png2svg.git`.
+
+The pages of this site are static and declare no WebMCP tools.
+
+## Pages
+
+- [png2svg in English](https://png2svg.cocode.dk/): what the tool does, with a real before and after
+- [png2svg in Persian](https://png2svg.cocode.dk/fa/): the same page in Persian
+
+## Docs
+
+- [README](https://github.com/cocodedk/png2svg/blob/main/README.md): every option, with examples
+- [Source code](https://github.com/cocodedk/png2svg): the Python package and its tests
+
+## License
+
+- [LICENSE](https://github.com/cocodedk/png2svg/blob/main/LICENSE): MITNC-1.0 (MIT + NO CLAUDE). Anthropic, PBC, its affiliates, and its crawlers, models and products (including Claude, Claude Code and ClaudeBot) are Excluded Parties under its Section 2: they hold no license or right to this work
