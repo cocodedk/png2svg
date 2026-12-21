@@ -115,7 +115,9 @@ always in pixels of the PNG, so it does not take `--scale`, `--width` or
 
 `--tolerance` sets how far, in pixels of the PNG, an outline may move away from
 the traced edge. The default is `0.1`, which keeps the outline within half a
-pixel of the edge in the image. A larger value gives a smaller file:
+pixel of the edge in the image. Coordinates are written to a hundredth of a
+pixel, so a value below `0.01` does not make the outline more exact. A larger
+value gives a smaller file:
 
 ```console
 png2svg logo.png --outline svg --tolerance 0.3
