@@ -10,6 +10,8 @@ WHITE = (255, 255, 255, 255)
 BLEND_SLACK = 32.0
 # Two blends whose misses agree to this many decimals fit equally well.
 MISS_DECIMALS = 6
+# An edge pixel is matched against the flat colours within this many pixels.
+NEAR_PIXELS = 2
 # Coverage at which a pixel counts as inside an outline.
 ISO_LEVEL = 0.5
 # Largest distance, in source pixels, between a fitted outline and the traced edge.
