@@ -65,7 +65,7 @@ def trace_outlines(
     Anti-aliased edges are placed from their coverage. Every outline stays
     within `tolerance` source pixels of the traced edge.
     """
-    if tolerance <= 0:
+    if not tolerance > 0:  # also refuses NaN
         msg = "tolerance must be positive"
         raise ValueError(msg)
     coverage = ink_coverage(pixels, width, height, white_ground=white_ground)

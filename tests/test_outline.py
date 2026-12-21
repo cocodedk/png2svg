@@ -55,8 +55,9 @@ class TraceOutlinesTests(unittest.TestCase):
         self.assertEqual(_owner([0.5 + 0.5j], [square]), 0)
 
     def test_rejects_a_tolerance_that_is_not_positive(self) -> None:
-        with self.assertRaisesRegex(ValueError, "tolerance"):
-            trace_outlines([(0, 0, 0, 255)], 1, 1, tolerance=0)
+        for tolerance in (0, float("nan")):
+            with self.assertRaisesRegex(ValueError, "tolerance"):
+                trace_outlines([(0, 0, 0, 255)], 1, 1, tolerance=tolerance)
 
 
 if __name__ == "__main__":
