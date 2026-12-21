@@ -11,8 +11,12 @@ adjacent pixels by RGBA color and splits oversized paths for viewer
 compatibility, so the result contains no embedded raster image or base64 data.
 
 This is lossless pixel tracing, which is especially useful for icons, sprites,
-and pixel art. It deliberately preserves hard pixel edges; it does not fit
-smooth Bézier curves to photographs or illustrations.
+and pixel art. It deliberately preserves hard pixel edges.
+
+For a logo, a wordmark or an icon with a few flat colours, `--outline` traces
+smooth outlines made of straight lines and Bézier curves instead; see
+[Smooth outlines](#smooth-outlines). Photographs and gradients are not turned
+into smooth curves.
 
 ## Install
 
