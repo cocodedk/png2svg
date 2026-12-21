@@ -65,6 +65,16 @@ h3 { margin: 16px 0 8px; font-size: 1.25rem; letter-spacing: -.025em; }
 .proof-strip span { padding: 13px 6px; color: #9fb1b0; font-size: .65rem; text-align: center; }
 .proof-strip span + span { border-inline-start: 1px solid #ffffff1f; }
 .proof-strip .proof-number { color: white; font-size: .78rem; }
+.outline-grid { display: grid; gap: 28px; }
+.outline-grid > * { min-width: 0; }
+.outline-grid .demo-shell { transform: none; }
+.comparison.stacked { grid-template-columns: 1fr; }
+.stacked .asset-card { max-width: none; }
+.stacked .artboard { aspect-ratio: auto; padding: 22px 18px; }
+.stacked .flow { flex-direction: row; gap: 9px; }
+.stacked .flow span { transform: rotate(90deg); }
+.outline-code { display: grid; gap: 14px; }
+.outline-code p { margin: 6px 0 0; color: var(--muted); }
 .feature-section { padding: 96px 0; border-top: 1px solid var(--line); }
 .section-intro { display: grid; gap: 10px; margin-bottom: 38px; }
 .section-intro .eyebrow { margin-bottom: 4px; }
@@ -85,6 +95,7 @@ h3 { margin: 16px 0 8px; font-size: 1.25rem; letter-spacing: -.025em; }
 pre { margin: 0; padding: 25px 20px; overflow-x: auto; font: .78rem/2 ui-monospace, SFMono-Regular, Consolas, monospace; direction: ltr; text-align: left; }
 pre em { color: #ff886e; font-style: normal; }
 .cli-token { direction: ltr; unicode-bidi: isolate; }
+p .cli-token { white-space: nowrap; }
 .note { display: grid; gap: 20px; margin: 20px 0 96px; padding: 34px; border-radius: var(--radius); background: var(--mint); }
 .note .eyebrow { color: var(--note-ink); }
 .note h2 { margin-bottom: 0; }
@@ -107,6 +118,7 @@ footer p { margin-bottom: 0; }
 @media (min-width: 820px) {
   .hero { grid-template-columns: minmax(0, .92fr) minmax(470px, 1.08fr); align-items: center; min-height: 760px; }
   .terminal-section, .note { grid-template-columns: .85fr 1.15fr; align-items: center; }
+  .outline-grid { grid-template-columns: 1.1fr .9fr; align-items: start; }
   .section-intro { grid-template-columns: 1.2fr .8fr; align-items: end; }
   .section-intro .eyebrow { grid-column: 1 / -1; }
   .section-intro > p:last-child { margin-bottom: 2px; }
