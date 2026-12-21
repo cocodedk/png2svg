@@ -24,7 +24,7 @@ The pages of this site are static and declare no WebMCP tools.
 
 ## Pages
 
-- [png2svg in English](https://png2svg.cocode.dk/): what the tool does, with a real before and after
+- [png2svg in English](https://png2svg.cocode.dk/): what the tool does, with a real before and after for the pixel modes and for smooth outlines
 - [png2svg in Persian](https://png2svg.cocode.dk/fa/): the same page in Persian
 
 ## Docs

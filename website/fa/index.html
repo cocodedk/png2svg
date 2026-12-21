@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>تبدیل PNG به SVG — ردیابی دقیق پیکسل‌ها برای وب · png2svg</title>
-  <meta name="description" content="با ابزار خط فرمان png2svg پیکسل‌های PNG را به مسیرهای برداری SVG تبدیل کنید؛ مناسب آیکون، لوگوی پیکسلی و تصاویر کوچک وب، با خروجی سبک و کاملاً برداری.">
+  <meta name="description" content="با ابزار خط فرمان png2svg پیکسل‌های PNG را به مسیرهای برداری SVG تبدیل کنید یا برای لوگو خط دور نرم بکشید؛ مناسب آیکون، لوگو و تصاویر کوچک وب، کاملاً برداری.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://png2svg.cocode.dk/fa/">
   <link rel="alternate" hreflang="en" href="https://png2svg.cocode.dk/">
@@ -39,7 +39,7 @@
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "png2svg",
-    "description": "ابزار خط فرمان پایتون برای تبدیل پیکسل‌های قابل‌مشاهدهٔ PNG به مسیرهای برداری SVG.",
+    "description": "ابزار خط فرمان پایتون برای تبدیل پیکسل‌های قابل‌مشاهدهٔ PNG به مسیرهای برداری SVG و کشیدن خط دور نرم برای لوگوهایی با رنگ تخت.",
     "url": "https://png2svg.cocode.dk/fa/",
     "downloadUrl": "https://github.com/cocodedk/png2svg/releases/latest/download/png2svg-cli-dist.zip",
     "codeRepository": "https://github.com/cocodedk/png2svg",
@@ -63,7 +63,7 @@
       <div class="hero-copy">
         <p class="eyebrow"><span></span>متن‌باز · اجرا روی دستگاه شما</p>
         <h1>تبدیل PNG به SVG، با <em>مسیرهای واقعی.</em></h1>
-        <p class="lead">هر پیکسل قابل‌مشاهده را به هندسهٔ واقعی SVG تبدیل کنید. رنگ و شفافیت را دقیق نگه دارید، اندازهٔ خروجی را انتخاب کنید یا با یک گزینه فایل مناسب وب بسازید.</p>
+        <p class="lead">هر پیکسل قابل‌مشاهده را به هندسهٔ واقعی SVG تبدیل کنید. رنگ و شفافیت را دقیق نگه دارید، اندازهٔ خروجی را انتخاب کنید یا با یک گزینه فایل مناسب وب بسازید. برای لوگویی با رنگ‌های تخت، به‌جای آن <a href="#outline">خط دور نرم بکشید</a>.</p>
         <div class="actions">
           <a class="button primary" href="#install">شروع تبدیل <span aria-hidden="true">↙</span></a>
           <a class="button secondary" href="https://github.com/cocodedk/png2svg/releases/latest/download/png2svg-cli-dist.zip">دریافت آخرین نسخه</a>
@@ -89,11 +89,42 @@
       </div>
     </section>
     <section class="feature-section" aria-labelledby="why-title">
-      <div class="section-intro"><p class="eyebrow"><span></span>سه حالت روشن</p><h2 id="why-title">فقط جزئیات موردنیاز را نگه دارید.</h2><p>حالت دقیق پیکسل‌ها را حفظ می‌کند. تنظیم اندازه، نمایش SVG را تغییر می‌دهد. حالت وب پیش از تبدیل، پیچیدگی تصویر را کاهش می‌دهد.</p></div>
+      <div class="section-intro"><p class="eyebrow"><span></span>سه حالت پیکسلی</p><h2 id="why-title">فقط جزئیات موردنیاز را نگه دارید.</h2><p>حالت دقیق پیکسل‌ها را حفظ می‌کند. تنظیم اندازه، نمایش SVG را تغییر می‌دهد. حالت وب پیش از تبدیل، پیچیدگی تصویر را کاهش می‌دهد.</p></div>
       <div class="feature-grid">
         <article><span class="feature-icon">۰۱</span><h3>دقیق در حد پیکسل</h3><p>هر پیکسل قابل‌مشاهدهٔ RGBA به هندسه تبدیل می‌شود؛ مناسب آیکون و پیکسل‌آرت.</p><code class="cli-token">png2svg icon.png</code></article>
         <article><span class="feature-icon">۰۲</span><h3>اندازهٔ دلخواه</h3><p>عرض، ارتفاع یا مقیاس را بدون تغییر هندسهٔ اصلی viewBox تعیین کنید.</p><code class="cli-token">--width 512</code></article>
         <article class="accent-card"><span class="feature-icon">۰۳</span><h3>سبک برای وب</h3><p>جزئیات ردیابی و تعداد رنگ‌ها را محدود کنید تا لوگوی پیچیده هم کاربردی بماند.</p><code class="cli-token">--web</code></article>
+      </div>
+    </section>
+    <section class="feature-section" id="outline" aria-labelledby="outline-title">
+      <div class="section-intro"><p class="eyebrow"><span></span>خط دور نرم</p><h2 id="outline-title">منحنی برای لوگو و نشان نوشتاری.</h2><p>برای لوگو، نشان نوشتاری یا آیکونی با چند رنگ تخت، گزینهٔ <code class="cli-token">--outline</code> خط‌های دور بسته‌ای از خط راست و منحنی بزیه می‌کشد. لبه‌های نرم با دقتی بیشتر از یک پیکسل دنبال می‌شوند و حروفی مانند «o» سوراخ خود را نگه می‌دارند.</p></div>
+      <div class="outline-grid">
+        <div class="demo-shell">
+          <div class="demo-bar" dir="ltr"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><code class="cli-token">--outline svg --white-ground</code><span class="real-badge">خروجی واقعی</span></div>
+          <div class="comparison stacked" dir="ltr">
+            <figure class="asset-card">
+              <figcaption><span><b class="proof-number">ورودی</b><strong>outline-input.png</strong></span><small>719 × 117 · 14 KB</small></figcaption>
+              <div class="artboard"><img src="../outline-input.png" width="719" height="117" alt="نشان نوشتاری سرمه‌ای «Wordmark &amp; Co» با لبه‌های نرم در قالب PNG"></div>
+            </figure>
+            <div class="flow" aria-label="تبدیل می‌شود به"><span>→</span><small>PNG TO SVG</small></div>
+            <figure class="asset-card output-card">
+              <figcaption><span><b class="proof-number">خروجی</b><strong>outline-output.svg</strong></span><small>719 × 117 · 7.8 KB</small></figcaption>
+              <div class="artboard"><img src="../outline-output.svg" width="719" height="117" alt="همان نشان نوشتاری با خط دور نرم در قالب SVG"></div>
+            </figure>
+          </div>
+          <div class="proof-strip" dir="rtl"><span><b class="proof-number">۱</b> رنگ</span><span><b class="proof-number">۱۱</b> شکل</span><span><b class="proof-number">۵</b> سوراخ حفظ‌شده</span></div>
+        </div>
+        <div class="outline-code">
+          <div class="terminal" dir="ltr" aria-label="فرمان‌های خط دور"><div class="terminal-bar"><span>Terminal</span><span>3 COMMANDS</span></div><pre><code class="cli-token"><em>$</em> png2svg logo.png --outline svg
+<em>$</em> png2svg logo.png --outline svg --white-ground
+<em>$</em> png2svg logo.png --outline json</code></pre></div>
+          <div class="terminal" dir="ltr" aria-label="قالب JSON"><div class="terminal-bar"><span>logo.json</span><span>FOR THREE.JS</span></div><pre><code class="cli-token">{"width": 719, "height": 117, "layers": [
+  {"color": "#1a2b3c", "opacity": 1.0, "shapes": [
+    {"outer": [[x, y], …], "holes": [[[x, y], …]]}
+  ]}
+]}</code></pre></div>
+          <p>فرمان دوم سفید را خالی می‌گذارد؛ برای لوگویی روی زمینهٔ سفید. فرمان سوم فایل <code class="cli-token">logo.json</code> را می‌نویسد: هر شکل یک فهرست نقطهٔ بیرونی و سوراخ‌های آن است، بر حسب پیکسل‌های PNG و با محور <code class="cli-token">y</code> رو به پایین. در three.js هر فهرست به شکلی تبدیل می‌شود که می‌توانید به آن حجم بدهید، بدون نیاز به مفسر SVG.</p>
+        </div>
       </div>
     </section>
     <section class="terminal-section" id="install">
@@ -101,7 +132,7 @@
       <div class="terminal" dir="ltr" aria-label="فرمان‌های نصب"><div class="terminal-bar"><span>Terminal</span><span>2 COMMANDS</span></div><pre><code class="cli-token"><em>$</em> python -m pip install git+https://github.com/cocodedk/png2svg.git
 <em>$</em> png2svg logo.png --web --width 512</code></pre></div>
     </section>
-    <section class="note"><div><p class="eyebrow"><span></span>مرز روشن ابزار</p><h2>اندازهٔ بهتر، نه جزئیات خیالی.</h2></div><div><p>png2svg پیکسل‌ها را ردیابی می‌کند؛ یک لوگوی تار را با منحنی بزیه از نو طراحی نمی‌کند. برای بیشترین وفاداری حالت دقیق و برای فایل سبک‌تر گزینهٔ <code class="cli-token">--web</code> را به‌کار ببرید.</p><a href="https://github.com/cocodedk/png2svg">مشاهدهٔ کد در گیت‌هاب ←</a></div></section>
+    <section class="note"><div><p class="eyebrow"><span></span>مرز روشن ابزار</p><h2>اندازهٔ بهتر، نه جزئیات خیالی.</h2></div><div><p>png2svg همان چیزی را ردیابی می‌کند که در تصویر هست؛ لوگوی تار را واضح نمی‌کند و عکس یا گرادیان را به منحنی نرم تبدیل نمی‌کند. برای بیشترین وفاداری حالت دقیق، برای فایل سبک‌تر گزینهٔ <code class="cli-token">--web</code> و برای لوگویی با چند رنگ تخت گزینهٔ <code class="cli-token">--outline</code> را به‌کار ببرید.</p><a href="https://github.com/cocodedk/png2svg">مشاهدهٔ کد در گیت‌هاب ←</a></div></section>
   </main>
   <footer class="page-footer"><p class="footer-tagline">ابزار کوچک، قرارداد روشن.</p></footer>
 

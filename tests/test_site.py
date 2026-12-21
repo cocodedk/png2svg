@@ -6,7 +6,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from png2svg.converter import convert_png
+from png2svg.converter import convert_png, outline_png
 
 ROOT = Path(__file__).parents[1]
 WEBSITE = ROOT / "website"
@@ -147,6 +147,17 @@ class PublicSiteTests(unittest.TestCase):
                 self.assertIn('class="comparison" dir="ltr"', document)
                 self.assertNotIn('class="pixels"', document)
                 self.assertNotIn('d="M18 18h56v28h28v56H46V74H18z"', document)
+
+    def test_outline_demo_is_a_real_conversion_pair(self) -> None:
+        source = WEBSITE / "outline-input.png"
+        svg = (WEBSITE / "outline-output.svg").read_text(encoding="utf-8")
+
+        self.assertEqual(svg, outline_png(source, white_ground=True))
+        for document, base in ((self.english, ""), (self.persian, "../")):
+            with self.subTest(base=base):
+                self.assertIn(f'src="{base}outline-input.png"', document)
+                self.assertIn(f'src="{base}outline-output.svg"', document)
+                self.assertIn('class="comparison stacked" dir="ltr"', document)
 
     def test_og_image_has_social_preview_dimensions(self) -> None:
         with Image.open(WEBSITE / "og.png") as image:
