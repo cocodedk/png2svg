@@ -23,6 +23,7 @@ class PublicSiteTests(unittest.TestCase):
             WEBSITE / "favicon.svg",
             WEBSITE / "og.png",
             WEBSITE / "robots.txt",
+            WEBSITE / "llms.txt",
             WEBSITE / "sitemap.xml",
             WEBSITE / "og-image.html",
             ROOT / ".github" / "workflows" / "deploy-pages.yml",
@@ -108,16 +109,12 @@ class PublicSiteTests(unittest.TestCase):
         self.assertIn("دریافت آخرین نسخه", self.persian)
 
     def test_cocodedk_identity_is_exact_and_bilingual(self) -> None:
-        linkedin = (
-            'href="https://linkedin.com/in/babakbandpey" '
-            'target="_blank" rel="noreferrer"'
-        )
-        company = 'href="https://cocode.dk" target="_blank" rel="noreferrer"'
+        frame = '<cocode-foot repo="cocodedk/png2svg">'
+        company = '<a href="https://cocode.dk">cocode.dk</a>'
         for document in (self.english, self.persian):
-            self.assertIn(linkedin, document)
+            self.assertIn(frame, document)
             self.assertIn(company, document)
             self.assertNotIn("www.linkedin.com", document)
-        self.assertIn("© ۱۴۰۵", self.persian)
         self.assertNotIn('rel="preload"', self.english)
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         self.assertIn("[فارسی (Persian)]", readme)
